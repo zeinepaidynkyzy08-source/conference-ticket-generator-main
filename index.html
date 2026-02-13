@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  
+  <title>Frontend Mentor | Conference ticket generator</title>
+</head>
+<body>
+  <header class="site-header">
+    <img src="./logo-full.svg" alt="Coding Conf logo" class="logo">
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Your Journey to Coding Conf<br>2025 Starts Here!</h1>
+      <p class="sub">Secure your spot at next year's biggest coding conference.</p>
+    </section>
+
+    <section class="form-section">
+      <form id="ticket-form">
+        <label for="avatar" class="label">Upload Avatar</label>
+        <div class="upload">
+          <input type="file" id="avatar" accept="image/*">
+          <img src="./icon-upload.svg" alt="upload" class="upload-icon">
+          <small class="hint">Upload your photo (JPG or PNG, max size: 5MB).</small>
+        </div>
+
+        <label for="fullName" class="label">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="Jonatan Kristof" required>
+
+        <label for="email" class="label">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="example@email.com" required>
+
+        <label for="github" class="label">GitHub Username</label>
+        <input id="github" name="github" type="text" data-prefix="@" placeholder="@yourusername">
+
+        <button type="submit" class="generate">Generate My Ticket</button>
+      </form>
+    </section>
+
+    <section id="ticket-preview" class="ticket-preview" data-default-avatar="./image-avatar.jpg" hidden>
+      <h2>Congrats, <span id="ticket-name"></span>! Your ticket is ready.</h2>
+      <p>We've emailed your ticket to <span id="ticket-email"></span> and will send updates in the run up to the event.</p>
+
+      <article class="ticket-card" aria-label="Ticket">
+        <div class="ticket-left">
+          <img class="ticket-avatar" src="" alt="avatar">
+          <div class="ticket-info">
+            <h3>Coding Conf</h3>
+            <p class="meta">Jan 31, 2025 / Austin, TX</p>
+            <p class="name"><span id="card-name"></span></p>
+            <p class="github"><img src="./icon-github.svg" alt="github"> <span id="card-github"></span></p>
+          </div>
+        </div>
+
+        <img style="left: 0px;" src="./pattern-ticket.svg" alt="ticket artwork" class="ticket-art" aria-hidden="true">
+
+        <div class="ticket-stub" aria-hidden="true">
+          <div class="stub-perforation"></div>
+          <div class="stub-number" id="ticket-number">#01609</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+<script src="script.js"></script>
+</html>
